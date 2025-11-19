@@ -7,9 +7,45 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        // AIRES - Apple-inspired minimalist colors
+        'aires-black': '#1d1d1f',
+        'aires-gray': '#86868b',
+        'aires-light-gray': '#f5f5f7',
+        'aires-blue': '#0071e3',
+        'aires-dark-blue': '#0077ED',
+        'aires-white': '#ffffff',
+        'aires-border': '#d2d2d7',
+        'aires-text': '#1d1d1f',
+        'aires-text-secondary': '#6e6e73',
+        'aires-hover': '#f5f5f7',
+      },
+      fontFamily: {
+        'sans': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        'display': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+      },
+      fontSize: {
+        'display-large': ['80px', { lineHeight: '1.05', fontWeight: '600', letterSpacing: '-0.015em' }],
+        'display': ['56px', { lineHeight: '1.07', fontWeight: '600', letterSpacing: '-0.005em' }],
+        'h1': ['48px', { lineHeight: '1.08', fontWeight: '600', letterSpacing: '-0.003em' }],
+        'h2': ['40px', { lineHeight: '1.1', fontWeight: '600', letterSpacing: '-0.002em' }],
+        'h3': ['32px', { lineHeight: '1.125', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '1.17', fontWeight: '600' }],
+        'body-large': ['21px', { lineHeight: '1.38', fontWeight: '400' }],
+        'body': ['17px', { lineHeight: '1.47', fontWeight: '400' }],
+        'body-small': ['14px', { lineHeight: '1.43', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '1.33', fontWeight: '400' }],
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+      },
       backgroundImage: {
-        gradient:
-          "linear-gradient(60deg, #f79533, #f37055, #ef4e7b, #a166ab, #5073b8, #1098ad, #07b39b, #6fba82)",
+        'aires-gradient': "linear-gradient(135deg, #0071e3 0%, #0077ED 100%)",
       },
       animation: {
         opacity: "opacity 0.25s ease-in-out",
@@ -17,6 +53,9 @@ module.exports = {
         wiggle: "wiggle 1.5s ease-in-out infinite",
         popup: "popup 0.25s ease-in-out",
         shimmer: "shimmer 3s ease-out infinite alternate",
+        'fade-in': 'fadeIn 0.6s ease-in-out',
+        'slide-up': 'slideUp 0.8s ease-out',
+        'pulse-gentle': 'pulseGentle 2s ease-in-out infinite',
       },
       keyframes: {
         opacity: {
@@ -54,15 +93,39 @@ module.exports = {
           "50%": { backgroundPosition: "100% 50%" },
           "100%": { backgroundPosition: "0% 50%" },
         },
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(40px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        pulseGentle: {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.05)' },
+        },
       },
     },
   },
   plugins: [require("daisyui")],
   daisyui: {
-    // Light & dark themes are added by default (it switches automatically based on OS settings)
-    // You can add another theme among the list of 30+
-    // Add "data-theme='theme_name" to any HTML tag to enable the 'theme_name' theme.
-    // https://daisyui.com/
-    themes: ["light", "dark"],
+    themes: [
+      {
+        aires: {
+          "primary": "#0071e3",
+          "secondary": "#86868b",
+          "accent": "#0077ED",
+          "neutral": "#1d1d1f",
+          "base-100": "#ffffff",
+          "base-200": "#f5f5f7",
+          "base-300": "#d2d2d7",
+          "info": "#0071e3",
+          "success": "#34c759",
+          "warning": "#ff9500",
+          "error": "#ff3b30",
+        },
+      },
+    ],
   },
 };

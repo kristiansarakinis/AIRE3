@@ -23,10 +23,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
-			data-theme={config.colors.theme}
+			data-theme="aires"
 			className={font.className}
 		>
-			<body>
+			<body className="bg-white text-aires-text antialiased">
 				{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}
 				<ClientLayout>{children}</ClientLayout>
 			</body>
